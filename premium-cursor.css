@@ -1,0 +1,367 @@
+/* Premium Custom Cursor System - Editorial Minimal */
+
+/* Hide default cursor */
+body {
+  cursor: none;
+}
+
+/* Main cursor dot - Premium precision */
+.premium-cursor {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-cursor);
+  transition: 
+    width var(--transition),
+    height var(--transition),
+    background-color var(--transition),
+    opacity var(--transition),
+    box-shadow var(--transition);
+  box-shadow: 0 0 0 2px rgba(217, 255, 63, 0.3);
+}
+
+/* Outer ring - Sophisticated follow */
+.cursor-ring {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: calc(var(--z-cursor) - 1);
+  transition: 
+    width var(--transition-slow),
+    height var(--transition-slow),
+    border-color var(--transition),
+    opacity var(--transition-slow),
+    transform var(--transition);
+  opacity: 0.4;
+  background-color: transparent;
+}
+
+/* Cursor label - Editorial intelligence */
+.cursor-label {
+  position: fixed;
+  padding: 6px 12px;
+  background-color: var(--black);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-cursor);
+  transition: all var(--transition);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+  opacity: 0;
+  white-space: nowrap;
+}
+
+/* Cursor states - Premium interactions */
+
+/* Link hover state */
+.premium-cursor.hover-link {
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(217, 255, 63, 0.4);
+}
+
+.cursor-ring.hover-link {
+  width: 50px;
+  height: 50px;
+  border-color: var(--accent);
+  opacity: 0.6;
+  background-color: rgba(217, 255, 63, 0.05);
+}
+
+.cursor-label.hover-link {
+  opacity: 1;
+  transform: translate(-50%, calc(-50% - 40px));
+}
+
+/* Project hover state */
+.premium-cursor.hover-project {
+  width: 20px;
+  height: 20px;
+  background-color: transparent;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 4px rgba(217, 255, 63, 0.2);
+}
+
+.cursor-ring.hover-project {
+  width: 60px;
+  height: 60px;
+  border-color: var(--accent);
+  opacity: 0.7;
+  background-color: rgba(217, 255, 63, 0.1);
+}
+
+.cursor-label.hover-project {
+  opacity: 1;
+  transform: translate(-50%, calc(-50% - 50px));
+}
+
+/* Button hover state */
+.premium-cursor.hover-button {
+  width: 16px;
+  height: 16px;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--black), 0 0 20px var(--accent-glow);
+}
+
+.cursor-ring.hover-button {
+  width: 55px;
+  height: 55px;
+  border-color: var(--accent);
+  opacity: 0.8;
+  background-color: rgba(217, 255, 63, 0.15);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.cursor-label.hover-button {
+  opacity: 1;
+  background-color: var(--accent);
+  color: var(--black);
+  transform: translate(-50%, calc(-50% - 45px));
+}
+
+/* Text selection state */
+.premium-cursor.text-select {
+  width: 6px;
+  height: 6px;
+  background-color: var(--text-primary);
+  box-shadow: 0 0 0 2px var(--black);
+}
+
+.cursor-ring.text-select {
+  width: 30px;
+  height: 30px;
+  border-color: var(--text-primary);
+  opacity: 0.5;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Click effect - Premium feedback */
+.premium-cursor.click-effect {
+  width: 4px;
+  height: 4px;
+  opacity: 0.7;
+  animation: cursorClick var(--transition-fast) ease;
+}
+
+.cursor-ring.click-effect {
+  width: 25px;
+  height: 25px;
+  opacity: 0.3;
+  animation: ringClick var(--transition-fast) ease;
+}
+
+/* Click animations */
+@keyframes cursorClick {
+  0% {
+    width: 8px;
+    height: 8px;
+    opacity: 1;
+  }
+  50% {
+    width: 4px;
+    height: 4px;
+    opacity: 0.7;
+  }
+  100% {
+    width: 8px;
+    height: 8px;
+    opacity: 1;
+  }
+}
+
+@keyframes ringClick {
+  0% {
+    width: 40px;
+    height: 40px;
+    opacity: 0.4;
+  }
+  50% {
+    width: 25px;
+    height: 25px;
+    opacity: 0.3;
+  }
+  100% {
+    width: 40px;
+    height: 40px;
+    opacity: 0.4;
+  }
+}
+
+/* Smooth movement - Editorial precision */
+.premium-cursor.smooth-move {
+  transition: 
+    transform var(--transition-fast) cubic-bezier(0.23, 1, 0.32, 1),
+    width var(--transition),
+    height var(--transition),
+    background-color var(--transition),
+    opacity var(--transition),
+    box-shadow var(--transition);
+}
+
+.cursor-ring.smooth-move {
+  transition: 
+    transform var(--transition) cubic-bezier(0.23, 1, 0.32, 1),
+    width var(--transition-slow),
+    height var(--transition-slow),
+    border-color var(--transition),
+    opacity var(--transition-slow),
+    background-color var(--transition);
+}
+
+.cursor-label.smooth-move {
+  transition: 
+    transform var(--transition) cubic-bezier(0.23, 1, 0.32, 1),
+    opacity var(--transition),
+    background-color var(--transition),
+    color var(--transition);
+}
+
+/* Trail effect - Sophisticated persistence */
+.cursor-trail {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: calc(var(--z-cursor) - 2);
+  opacity: 0.15;
+  transition: opacity var(--transition);
+}
+
+/* Trail animation */
+@keyframes trailFade {
+  0% {
+    opacity: 0.15;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+}
+
+.cursor-trail.animate {
+  animation: trailFade 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+/* High-precision mode - Editorial detail */
+.premium-cursor.precision-mode {
+  width: 4px;
+  height: 4px;
+  background-color: var(--text-primary);
+  box-shadow: 0 0 0 1px var(--black);
+}
+
+.cursor-ring.precision-mode {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--text-primary);
+  opacity: 0.3;
+}
+
+/* Hidden states */
+.premium-cursor.hidden,
+.cursor-ring.hidden,
+.cursor-label.hidden {
+  opacity: 0;
+}
+
+/* Loading state */
+.premium-cursor.loading {
+  animation: cursorLoading 1s infinite linear;
+}
+
+@keyframes cursorLoading {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Touch device fallback */
+@media (hover: none) and (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+  
+  .premium-cursor,
+  .cursor-ring,
+  .cursor-label,
+  .cursor-trail {
+    display: none;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .premium-cursor,
+  .cursor-ring,
+  .cursor-label,
+  .cursor-trail {
+    transition: none;
+  }
+  
+  .premium-cursor.click-effect,
+  .cursor-ring.click-effect {
+    animation: none;
+  }
+  
+  .cursor-trail.animate {
+    animation: none;
+    opacity: 0;
+  }
+  
+  .premium-cursor.loading {
+    animation: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .premium-cursor {
+    width: 12px;
+    height: 12px;
+    background-color: var(--text-primary);
+    border: 2px solid var(--black);
+    box-shadow: 0 0 0 2px var(--black);
+  }
+  
+  .cursor-ring {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--text-primary);
+    opacity: 0.8;
+  }
+}
+
+/* Performance optimization */
+.premium-cursor {
+  will-change: transform, width, height, background-color, opacity;
+}
+
+.cursor-ring {
+  will-change: transform, width, height, border-color, opacity;
+}
+
+.cursor-label {
+  will-change: transform, opacity, background-color, color;
+}

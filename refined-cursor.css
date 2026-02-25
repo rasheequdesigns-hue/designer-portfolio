@@ -1,0 +1,234 @@
+/* Refined Minimalist Cursor System */
+
+/* Hide default cursor */
+body {
+  cursor: none;
+}
+
+/* Main cursor dot */
+.refined-cursor {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background-color: var(--primary);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: 
+    width 0.2s ease,
+    height 0.2s ease,
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* Cursor ring/outline */
+.cursor-ring {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--primary);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9998;
+  transition: 
+    width 0.3s ease,
+    height 0.3s ease,
+    border-color 0.2s ease,
+    opacity 0.3s ease;
+  opacity: 0.3;
+}
+
+/* Cursor states */
+.refined-cursor.hover-link {
+  width: 12px;
+  height: 12px;
+  background-color: var(--secondary);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3);
+}
+
+.cursor-ring.hover-link {
+  width: 40px;
+  height: 40px;
+  border-color: var(--secondary);
+  opacity: 0.5;
+}
+
+.refined-cursor.hover-button {
+  width: 16px;
+  height: 16px;
+  background-color: var(--white);
+  box-shadow: 
+    0 0 0 2px var(--primary),
+    0 0 10px rgba(99, 102, 241, 0.4);
+}
+
+.cursor-ring.hover-button {
+  width: 48px;
+  height: 48px;
+  border-color: var(--primary);
+  opacity: 0.7;
+  background-color: rgba(99, 102, 241, 0.1);
+}
+
+.refined-cursor.hover-image {
+  width: 6px;
+  height: 6px;
+  background-color: transparent;
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+}
+
+.cursor-ring.hover-image {
+  width: 24px;
+  height: 24px;
+  border-color: var(--primary);
+  opacity: 0.4;
+}
+
+.refined-cursor.click-effect {
+  width: 4px;
+  height: 4px;
+  opacity: 0.7;
+  animation: cursorClick 0.2s ease;
+}
+
+.cursor-ring.click-effect {
+  width: 20px;
+  height: 20px;
+  opacity: 0.5;
+  animation: ringClick 0.2s ease;
+}
+
+/* Click animations */
+@keyframes cursorClick {
+  0% {
+    width: 8px;
+    height: 8px;
+    opacity: 1;
+  }
+  50% {
+    width: 4px;
+    height: 4px;
+    opacity: 0.7;
+  }
+  100% {
+    width: 8px;
+    height: 8px;
+    opacity: 1;
+  }
+}
+
+@keyframes ringClick {
+  0% {
+    width: 32px;
+    height: 32px;
+    opacity: 0.3;
+  }
+  50% {
+    width: 20px;
+    height: 20px;
+    opacity: 0.5;
+  }
+  100% {
+    width: 32px;
+    height: 32px;
+    opacity: 0.3;
+  }
+}
+
+/* Smooth movement */
+.refined-cursor.smooth-move {
+  transition: 
+    transform 0.1s ease-out,
+    width 0.2s ease,
+    height 0.2s ease,
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.cursor-ring.smooth-move {
+  transition: 
+    transform 0.15s ease-out,
+    width 0.3s ease,
+    height 0.3s ease,
+    border-color 0.2s ease,
+    opacity 0.3s ease,
+    background-color 0.2s ease;
+}
+
+/* Cursor trail effect */
+.cursor-trail {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background-color: var(--primary);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9997;
+  opacity: 0.2;
+  transition: opacity 0.3s ease;
+}
+
+/* Trail animation */
+@keyframes trailFade {
+  0% {
+    opacity: 0.2;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+}
+
+.cursor-trail.animate {
+  animation: trailFade 0.5s ease forwards;
+}
+
+/* Touch device fallback */
+@media (hover: none) and (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+  
+  .refined-cursor,
+  .cursor-ring,
+  .cursor-trail {
+    display: none;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .refined-cursor,
+  .cursor-ring,
+  .cursor-trail {
+    transition: none;
+  }
+  
+  .refined-cursor.click-effect,
+  .cursor-ring.click-effect {
+    animation: none;
+  }
+  
+  .cursor-trail.animate {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Dark mode cursor adjustments */
+[data-theme="dark"] .refined-cursor.hover-button {
+  background-color: var(--gray-200);
+  box-shadow: 
+    0 0 0 2px var(--primary),
+    0 0 10px rgba(99, 102, 241, 0.6);
+}
+
+[data-theme="dark"] .cursor-ring.hover-button {
+  background-color: rgba(99, 102, 241, 0.2);
+}
